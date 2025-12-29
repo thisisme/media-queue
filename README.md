@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+Building a "Media Queue" app with crowdsourced data is a great project. To keep it fast and user-friendly, you should focus on a **"Capture First, Categorize Later"** workflow.
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Here is a structured To-Do list to guide your development process from architecture to deployment.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+---
 
-## 🚀 Project Structure
+## Phase 1: Planning & Architecture
 
-Inside of your Astro project, you'll see the following folders and files:
+- [ ] **Define Data Models:** Create schemas for `User`, `MediaItem` (Music, Book, Film, TV), and `Notification`.
+- [ ] **Tech Stack Selection:** (Recommendation: Next.js or Vite/React for the frontend, Supabase or Firebase for real-time data and auth).
+- [ ] **Notification Strategy:** Decide on Push API (web) or email triggers for availability alerts.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Phase 2: Core Functionality (The "Quick Capture")
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- [ ] **Design "One-Tap" Entry:** Build a landing page with a single input field that auto-detects or allows a quick tag for media type.
+- [ ] **Draft Mode Logic:** Implement a "Partial Save" state where an item is saved with only a title, flagged as `incomplete`.
+- [ ] **Detail Expansion UI:** Create a dedicated "Edit" view where users can later add release dates, genres, or links.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Phase 3: Crowdsourcing & "Smart Sync"
 
-Any static assets, like images, can be placed in the `public/` directory.
+- [ ] **Global Item Matching:** Develop a logic to check for existing items in the database when a user adds a new one (e.g., matching by Title + Author/Director).
+- [ ] **Verification Prompt:** Build the UI component that asks: _"Another user added a release date for this. Is this correct?"_
+- [ ] **Trust Score (Optional):** Implement a simple voting system (Upvote/Downvote) for crowdsourced data accuracy.
 
-## 🧞 Commands
+## Phase 4: Notifications & APIs
 
-All commands are run from the root of the project, from a terminal:
+- [ ] **External API Integration:** Connect to APIs like **TMDB** (Movies/TV), **Google Books**, or **Spotify** to auto-fill information and availability.
+- [ ] **Availability Checker:** Create a cron job (scheduled script) that checks if a `MediaItem` status has changed to "Released."
+- [ ] **Trigger System:** Send the notification to the user once the release date matches the current date.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Phase 5: Polishing & Deployment
 
-## 👀 Want to learn more?
+- [ ] **PWA Setup:** Transform the web app into a Progressive Web App so users can add it to their home screen for "app-like" speed.
+- [ ] **Onboarding:** Add a simple 3-step guide explaining how crowdsourcing helps fill their list.
+- [ ] **Deployment:** Host on Vercel or Netlify.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+---
+
+### Key Technical Consideration: The "Fuzzy Match"
+
+Since different users might type titles differently (e.g., "Star Wars" vs "Star Wars: A New Hope"), you’ll need a way to group them.
