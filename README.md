@@ -1,13 +1,12 @@
-Building a "Media Queue" app with crowdsourced data is a great project. To keep it fast and user-friendly, you should focus on a **"Capture First, Categorize Later"** workflow.
-
-Here is a structured To-Do list to guide your development process from architecture to deployment.
+# Media Queue
+App with crowdsourced data. To keep it fast and user-friendly, focused on a **"Capture First, Categorize Later"** workflow.
 
 ---
 
 ## Phase 1: Planning & Architecture
 
 - [ ] **Define Data Models:** Create schemas for `User`, `MediaItem` (Music, Book, Film, TV), and `Notification`.
-- [ ] **Tech Stack Selection:** (Recommendation: Next.js or Vite/React for the frontend, Supabase or Firebase for real-time data and auth).
+- [ ] **Tech Stack Selection:** Astro with Astro DB
 - [ ] **Notification Strategy:** Decide on Push API (web) or email triggers for availability alerts.
 
 ## Phase 2: Core Functionality (The "Quick Capture")
@@ -30,7 +29,6 @@ Here is a structured To-Do list to guide your development process from architect
 
 ## Phase 5: Polishing & Deployment
 
-- [ ] **PWA Setup:** Transform the web app into a Progressive Web App so users can add it to their home screen for "app-like" speed.
 - [ ] **Onboarding:** Add a simple 3-step guide explaining how crowdsourcing helps fill their list.
 - [ ] **Deployment:** Host on Vercel or Netlify.
 
@@ -38,4 +36,4 @@ Here is a structured To-Do list to guide your development process from architect
 
 ### Key Technical Consideration: The "Fuzzy Match"
 
-Since different users might type titles differently (e.g., "Star Wars" vs "Star Wars: A New Hope"), you’ll need a way to group them.
+Since different users might type titles differently (e.g., "Star Wars" vs "Star Wars: A New Hope"), we need a way to group them.
